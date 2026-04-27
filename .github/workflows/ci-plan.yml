@@ -1,0 +1,19 @@
+name: CI Blueprint (placeholder)
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  plan-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docs exist
+        run: |
+          test -f README.md
+          test -f docs/mvp-blueprint.md
+          test -f docs/architecture.md
+          test -f docs/cicd-and-deploy.md
+          echo "Blueprint docs are present."
