@@ -1,34 +1,60 @@
 # LMS MVP (Angular + Spring Boot + PostgreSQL)
 
-This repository contains the production-like MVP foundation for a subscription-based AI-assisted learning platform.
-
-## Locked MVP Scope
+Production-like starter for the locked MVP:
 
 - Roles: Student, Trainer, Admin
-- Content: Text lessons + YouTube embeds
-- Assessment: Quizzes only (auto-graded)
-- AI: Lesson chatbot only
-- Payments: Phase 2
-- Architecture: Modular monolith first, microservices later
-- DB: PostgreSQL only
-- Environments: `dev` and `prod`
-- CI/CD: GitHub Actions + auto-deploy on merge to `main`
+- Content: text + YouTube embeds
+- Assessment: quizzes only
+- AI: lesson chatbot only
+- Payments/uploads: phase 2
 
-See details in:
+## Repository Layout
+
+```text
+backend/                  # Spring Boot modular monolith
+frontend/                 # Angular web app
+infra/docker/             # local docker-compose stack
+docs/                     # product and architecture docs
+.github/workflows/        # CI pipelines
+```
+
+## Quick Start (local)
+
+### 1) Run with Docker
+
+```bash
+docker compose -f infra/docker/docker-compose.dev.yml up --build
+```
+
+Services:
+- Frontend: http://localhost:4200
+- Backend: http://localhost:8080/api/v1/health
+- PostgreSQL: localhost:5432
+
+### 2) Run backend directly
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+### 3) Run frontend directly
+
+```bash
+cd frontend
+npm install
+npm run start
+```
+
+## CI/CD
+
+GitHub Actions runs on pull requests and on pushes to `main`:
+
+- Backend tests (`mvn test`)
+- Frontend install + build (`npm install`, `npm run build`)
+
+## Architecture & Plan Docs
 
 - `docs/mvp-blueprint.md`
 - `docs/architecture.md`
 - `docs/cicd-and-deploy.md`
-
-## Repo Strategy (start day 1)
-
-- Trunk-based development
-- Short-lived feature branches
-- Required checks: unit + integration tests
-
-## Initial Delivery Plan (1-2 months)
-
-1. Foundation (auth, users, course content, quiz baseline)
-2. AI lesson chatbot
-3. XP progression
-4. Hardening, observability, rollout checks
